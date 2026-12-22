@@ -1,0 +1,11 @@
+{
+  "name": "Hiblook - Anime Excellence",
+  "short_name": "Hiblook",
+  "id": "/",
+  "start_url": "/INDEX.html",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#1e1e2f",
+  "theme_color": "#1e1e2f",
+  "description": "Tu tienda favorita de mercancía anime"
+}

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Información - Hiblook</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="CSS/STYTLE.CSS">
+    <link rel="stylesheet" href="CSS/customer-theme.css">
+    <script src="JS/theme.js" defer></script>
+</head>
+<body>
+    <header class="main-header">
+        <div class="nav-container">
+            <div class="logo">
+                <a class="logo-link" href="INDEX.HTML" aria-label="Volver a la tienda">
+                    <span data-public-profile="nombre_tienda_publico">Hiblook</span>
+                </a>
+            </div>
+            <nav class="nav-principal">
+                <ul class="menu-navegacion">
+                    <li><a href="INDEX.HTML">Inicio</a></li>
+                    <li><a href="INDEX.HTML#seccion-productos">Catálogo</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="public-info-main">
+        <article class="public-info-card">
+            <div class="public-info-icon" id="info-icon" aria-hidden="true">
+                <i class="fa-solid fa-circle-info"></i>
+            </div>
+            <p class="public-info-eyebrow" data-public-info-eyebrow>Información de la tienda</p>
+            <h1 data-public-info-title>Información</h1>
+            <p class="public-info-description" data-public-info-description></p>
+
+            <section class="public-publications-section" id="public-publications-section" data-publications-services-only hidden>
+                <div class="public-publications-grid" id="public-promotions-grid"></div>
+            </section>
+
+            <section id="info-contact-details" class="public-contact-details" hidden>
+                <a data-contact-phone-wrap hidden><i class="fa-solid fa-phone"></i><span data-contact-phone></span></a>
+                <a data-contact-email-wrap hidden><i class="fa-solid fa-envelope"></i><span data-contact-email></span></a>
+                <a data-contact-address-wrap hidden target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-location-dot"></i><span data-contact-address></span></a>
+            </section>
+
+            <div class="public-info-socials footer-socials" id="info-socials"></div>
+
+            <div class="public-info-actions" data-shipping-actions hidden>
+                <a class="customer-primary-button info-whatsapp-link" data-shipping-action="envio" target="_blank" rel="noopener noreferrer">
+                    <i class="fa-brands fa-whatsapp"></i> Necesito un envío
+                </a>
+                <a class="customer-primary-button info-whatsapp-link" data-shipping-action="devolucion" target="_blank" rel="noopener noreferrer">
+                    <i class="fa-brands fa-whatsapp"></i> Necesito una devolución
+                </a>
+            </div>
+
+            <a class="public-info-back" href="INDEX.HTML"><i class="fa-solid fa-arrow-left"></i> Volver a la tienda</a>
+        </article>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <h2 data-public-profile="nombre_tienda_publico">Hiblook</h2>
+                <p data-public-profile="footer_descripcion">Tu tienda favorita de mercancía anime.</p>
+                <div class="footer-socials" id="footer-socials"></div>
+            </div>
+            <div class="footer-links">
+                <h3 data-public-profile="footer_tienda_titulo">Tienda</h3>
+                <ul>
+                    <li><a data-public-profile="footer_catalogo" href="INDEX.HTML#seccion-productos">Catálogo Completo</a></li>
+                    <li><a data-public-profile="footer_servicios" href="informacion.html?tipo=servicios">Servicios</a></li>
+                    <li><a data-public-profile="footer_contacto" href="informacion.html?tipo=contacto">Contacto</a></li>
+                    <li><a data-public-profile="footer_sugerencias" href="sugerencias.html">Sugerencias</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h3 data-public-profile="footer_ayuda_titulo">Ayuda</h3>
+                <ul>
+                    <li><a data-public-profile="footer_preguntas" href="informacion.html?tipo=preguntas">Preguntas Frecuentes</a></li>
+                    <li><a data-public-profile="footer_envios" href="informacion.html?tipo=envios">Envíos y Devoluciones</a></li>
+                    <li><a href="login.html">HIBLOOK</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; <span data-current-year>2026</span> <span data-public-profile="nombre_tienda_publico">Hiblook</span>. <span data-public-profile="footer_copyright">Todos los derechos reservados.</span></p>
+            <p class="made-by" data-public-profile="footer_hecho_por">Hecho con amor para la comunidad Geek</p>
+        </div>
+    </footer>
+
+    <script type="module" src="JS/contenido-publico.js"></script>
+</body>
+</html>

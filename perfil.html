@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hiblook Admin - Perfil Completo del Negocio</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="CSS/STYTLE.CSS">
+    <link rel="stylesheet" href="CSS/admin-sidebar.css">
+    <link rel="stylesheet" href="CSS/admin-theme.css">
+    <script src="JS/theme.js" defer></script>
+</head>
+<body class="admin-body">
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="admin-brand">
+                <span>Hiblook Admin</span>
+            </div>
+            <button class="close-sidebar-btn" id="toggle-sidebar-close">&times;</button>
+        </div>
+        <nav class="sidebar-nav">
+            <ul>
+                <li><a href="inicio.html"><i class="fa-solid fa-house"></i> Inicio</a></li>
+                <li><a href="administracion.html"><i class="fa-solid fa-boxes-stacked"></i> Productos</a></li>
+                <li><a href="categoria.html"><i class="fa-solid fa-layer-group"></i> Categorías</a></li>
+                <li><a href="ventas.html"><i class="fa-solid fa-cart-shopping"></i> Ventas</a></li>
+                <li><a href="banner.html"><i class="fa-solid fa-image"></i> Banners</a></li>
+                <li><a href="promociones.html"><i class="fa-solid fa-tags"></i> Promociones y Servicios</a></li>
+                <li><a href="estadisticas.html"><i class="fa-solid fa-chart-line"></i> Estadísticas</a></li>
+                <li><a href="sugerencias_admin.html"><i class="fa-solid fa-lightbulb"></i> Sugerencias</a></li>
+                <li class="active"><a href="perfil.html"><i class="fa-solid fa-user-gear"></i> Perfil y Ajustes</a></li>
+                <li><a href="INDEX.HTML"><i class="fa-solid fa-store"></i> Ver Tienda</a></li>
+                <li><a href="login.html" class="logout"><i class="fa-solid fa-right-from-bracket"></i> Cerrar Sesión</a></li>
+            </ul>
+        </nav>
+    </aside>
+
+    <div class="sidebar-overlay" id="sidebar-overlay"></div>
+    
+    <header class="admin-header">
+        <div class="header-left" style="display: flex; align-items: center; gap: 15px;">
+            <button class="hamburger-btn" id="toggle-sidebar-open" style="background: transparent; border: none; font-size: 22px; cursor: pointer; color: inherit;">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+            <div class="admin-brand">
+                <div class="admin-logo-box">
+                    <i class="fa-solid fa-cube"></i>
+                </div>
+                <span>Hiblook Admin</span>
+            </div>
+        </div>
+        <div class="admin-nav-actions">
+            <a href="inicio.html" class="nav-action-btn active"><i class="fa-solid fa-house"></i> Inicio</a>
+            <a href="INDEX.html" class="nav-action-btn"><i class="fa-solid fa-store"></i> Ver tienda</a>
+            <a href="login.html" class="nav-action-btn logout"><i class="fa-solid fa-right-from-bracket"></i> Cerrar sesión</a>
+        </div>
+    </header>
+
+    <main class="admin-container">
+        <div class="admin-title-section">
+            <div>
+                <h1>Perfil y Configuración del Negocio</h1>
+                <p class="subtitle">Administra la información corporativa, dirección, correo y el número de WhatsApp principal</p>
+            </div>
+        </div>
+
+        <div class="admin-surface-card">
+            
+            <form id="formPerfil" class="perfil-form-grid">
+                
+                <div class="form-group">
+                    <label for="inputNombreTienda" style="font-weight: 600; color: #334155; font-size: 0.9rem;">
+                        <i class="fa-solid fa-store" style="color: #4f46e5;"></i> Nombre del negocio para el panel:
+                    </label>
+                    <input type="text" id="inputNombreTienda" placeholder="Ej: Hiblook Store" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="inputNombrePublico" style="font-weight: 600; color: #334155; font-size: 0.9rem;">
+                        <i class="fa-solid fa-store" style="color: #4f46e5;"></i> Nombre público de la tienda:
+                    </label>
+                    <input type="text" id="inputNombrePublico" placeholder="Ej: Hiblook">
+                    <span style="font-size: 0.8rem; color: #94a3b8;">Este nombre aparece en las páginas que ven los clientes.</span>
+                </div>
+
+                <div class="form-group">
+                    <label for="inputCorreo" style="font-weight: 600; color: #334155; font-size: 0.9rem;">
+                        <i class="fa-solid fa-envelope" style="color: #4f46e5;"></i> Correo Electrónico de Contacto:
+                    </label>
+                    <input type="email" id="inputCorreo" placeholder="Ej: admin@hiblook.com">
+                </div>
+
+                <div class="form-group">
+                    <label for="inputDireccion" style="font-weight: 600; color: #334155; font-size: 0.9rem;">
+                        <i class="fa-solid fa-location-dot" style="color: #4f46e5;"></i> Dirección del Local o Negocio:
+                    </label>
+                    <input type="text" id="inputDireccion" placeholder="Ej: Sonzacate, Sonsonate, El Salvador">
+                </div>
+
+                <div class="form-group">
+                    <label for="inputTelefono" style="font-weight: 600; color: #334155; font-size: 0.9rem;">
+                        <i class="fa-brands fa-whatsapp" style="color: #25d366; font-size: 1.2rem;"></i> Número de WhatsApp para Pedidos:
+                    </label>
+                    <input type="tel" id="inputTelefono" placeholder="Ej: 50370000000">
+                    <span style="font-size: 0.8rem; color: #94a3b8;">Incluye el código de país (ej: 503) sin símbolos ni espacios. Este número recibirá automáticamente los pedidos del carrito.</span>
+                </div>
+
+                <div class="form-group">
+                    <label for="inputHeroEyebrow" style="font-weight: 600; color: #334155; font-size: 0.9rem;">
+                        <i class="fa-solid fa-tag" style="color: #4f46e5;"></i> Texto pequeño de la página:
+                    </label>
+                    <input type="text" id="inputHeroEyebrow" placeholder="Ej: Colección premium">
+                </div>
+
+                <div class="form-group">
+                    <label for="inputHeroTitle" style="font-weight: 600; color: #334155; font-size: 0.9rem;">
+                        <i class="fa-solid fa-heading" style="color: #4f46e5;"></i> Título principal de la página:
+                    </label>
+                    <input type="text" id="inputHeroTitle" placeholder="Ej: Anime luxury con estilo Royal Bronze.">
+                </div>
+
+                <div class="form-group full-width">
+                    <label for="inputHeroText" style="font-weight: 600; color: #334155; font-size: 0.9rem;">
+                        <i class="fa-solid fa-pencil" style="color: #4f46e5;"></i> Descripción de la página :
+                    </label>
+                    <textarea id="inputHeroText" placeholder="Ej: Diseños exclusivos, ambiente sofisticado y experiencia de compra fluida..." rows="4"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="inputFacebook">
+                        <i class="fa-brands fa-facebook-f" style="color: #1877f2;"></i> Enlace de Facebook:
+                    </label>
+                    <input type="url" id="inputFacebook" placeholder="Ej: https://www.facebook.com/tu-tienda">
+                </div>
+
+                <div class="form-group">
+                    <label for="inputInstagram">
+                        <i class="fa-brands fa-instagram" style="color: #e1306c;"></i> Enlace de Instagram:
+                    </label>
+                    <input type="url" id="inputInstagram" placeholder="Ej: https://www.instagram.com/tu-tienda">
+                </div>
+
+                <div class="form-group">
+                    <label for="inputTiktok">
+                        <i class="fa-brands fa-tiktok" style="color: #000000;"></i> Enlace de TikTok:
+                    </label>
+                    <input type="url" id="inputTiktok" placeholder="Ej: https://www.tiktok.com/@tu-tienda">
+                </div>
+
+                <div class="form-group full-width">
+                    <h2>Contenido del pie de página</h2>
+                </div>
+                <div class="form-group full-width">
+                    <label for="inputFooterDescripcion">Descripción breve de la tienda:</label>
+                    <textarea id="inputFooterDescripcion" rows="3" placeholder="Descripción que aparecerá junto al nombre de la tienda"></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="inputFooterTiendaTitulo">Título de la columna Tienda:</label>
+                    <input type="text" id="inputFooterTiendaTitulo" placeholder="Tienda">
+                </div>
+                <div class="form-group">
+                    <label for="inputFooterAyudaTitulo">Título de la columna Ayuda:</label>
+                    <input type="text" id="inputFooterAyudaTitulo" placeholder="Ayuda">
+                </div>
+                <div class="form-group">
+                    <label for="inputFooterCatalogo">Enlace del catálogo:</label>
+                    <input type="text" id="inputFooterCatalogo" placeholder="Catálogo Completo">
+                </div>
+                <div class="form-group">
+                    <label for="inputFooterServicios">Enlace de servicios:</label>
+                    <input type="text" id="inputFooterServicios" placeholder="Servicios">
+                </div>
+                <div class="form-group">
+                    <label for="inputFooterContacto">Enlace de contacto:</label>
+                    <input type="text" id="inputFooterContacto" placeholder="Contacto">
+                </div>
+                <div class="form-group">
+                    <label for="inputFooterSugerencias">Enlace de sugerencias:</label>
+                    <input type="text" id="inputFooterSugerencias" placeholder="Sugerencias">
+                </div>
+                <div class="form-group">
+                    <label for="inputFooterPreguntas">Enlace de preguntas frecuentes:</label>
+                    <input type="text" id="inputFooterPreguntas" placeholder="Preguntas Frecuentes">
+                </div>
+                <div class="form-group">
+                    <label for="inputFooterEnvios">Enlace de envíos y devoluciones:</label>
+                    <input type="text" id="inputFooterEnvios" placeholder="Envíos y Devoluciones">
+                </div>
+                <div class="form-group">
+                    <label for="inputFooterCopyright">Texto de derechos reservados:</label>
+                    <input type="text" id="inputFooterCopyright" placeholder="Todos los derechos reservados.">
+                </div>
+                <div class="form-group">
+                    <label for="inputFooterHechoPor">Texto final del pie de página:</label>
+                    <input type="text" id="inputFooterHechoPor" placeholder="Hecho con amor para la comunidad Geek">
+                </div>
+
+                <div class="form-group full-width">
+                    <h2>Información de las páginas</h2>
+                </div>
+                <div class="form-group">
+                    <label for="inputServicioTitulo">Título de servicios:</label>
+                    <input type="text" id="inputServicioTitulo" placeholder="Nuestros servicios">
+                </div>
+                <div class="form-group full-width">
+                    <label for="inputServicioDescripcion">Descripción de servicios:</label>
+                    <textarea id="inputServicioDescripcion" rows="4" placeholder="Describe los servicios de la tienda"></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="inputContactoTitulo">Título de contacto:</label>
+                    <input type="text" id="inputContactoTitulo" placeholder="Contáctanos">
+                </div>
+                <div class="form-group full-width">
+                    <label for="inputContactoDescripcion">Descripción de contacto:</label>
+                    <textarea id="inputContactoDescripcion" rows="3" placeholder="Mensaje de bienvenida para la página de contacto"></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="inputPreguntasTitulo">Título de preguntas frecuentes:</label>
+                    <input type="text" id="inputPreguntasTitulo" placeholder="Preguntas frecuentes">
+                </div>
+                <div class="form-group full-width">
+                    <label for="inputPreguntasContenido">Preguntas y respuestas:</label>
+                    <textarea id="inputPreguntasContenido" rows="6" placeholder="Escribe las preguntas y respuestas. Cada línea nueva se mostrará como un párrafo."></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="inputEnviosTitulo">Título de envíos y devoluciones:</label>
+                    <input type="text" id="inputEnviosTitulo" placeholder="Envíos y devoluciones">
+                </div>
+                <div class="form-group full-width">
+                    <label for="inputEnviosDescripcion">Información de envíos y devoluciones:</label>
+                    <textarea id="inputEnviosDescripcion" rows="4" placeholder="Explica las condiciones de envío y devolución"></textarea>
+                </div>
+
+                <div class="form-group full-width">
+                    <h2>Textos de sugerencias</h2>
+                </div>
+                <div class="form-group">
+                    <label for="inputSugerenciasEyebrow">Texto pequeño:</label>
+                    <input type="text" id="inputSugerenciasEyebrow" placeholder="Escuchamos a la comunidad">
+                </div>
+                <div class="form-group">
+                    <label for="inputSugerenciasTitulo">Título:</label>
+                    <input type="text" id="inputSugerenciasTitulo" placeholder="¿Buscas algo especial?">
+                </div>
+                <div class="form-group full-width">
+                    <label for="inputSugerenciasDescripcion">Descripción:</label>
+                    <textarea id="inputSugerenciasDescripcion" rows="3"></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="inputSugerenciasBoton">Texto del botón:</label>
+                    <input type="text" id="inputSugerenciasBoton" placeholder="Enviar sugerencia">
+                </div>
+                <div class="form-group">
+                    <label for="inputSugerenciasFormTitulo">Título del formulario:</label>
+                    <input type="text" id="inputSugerenciasFormTitulo">
+                </div>
+                <div class="form-group full-width">
+                    <label for="inputSugerenciasFormDescripcion">Descripción del formulario:</label>
+                    <textarea id="inputSugerenciasFormDescripcion" rows="3"></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="inputSugerenciasNombreLabel">Etiqueta del nombre:</label>
+                    <input type="text" id="inputSugerenciasNombreLabel" placeholder="Tu nombre (Opcional)">
+                </div>
+                <div class="form-group">
+                    <label for="inputSugerenciasMensajeLabel">Etiqueta del mensaje:</label>
+                    <input type="text" id="inputSugerenciasMensajeLabel" placeholder="Sugerencia o producto buscado">
+                </div>
+                <div class="form-group">
+                    <label for="inputSugerenciasEnviar">Texto para enviar:</label>
+                    <input type="text" id="inputSugerenciasEnviar" placeholder="Enviar sugerencia a la tienda">
+                </div>
+
+                <div class="form-group full-width">
+                    <label style="font-weight: 600; color: #334155; font-size: 0.9rem; display: block; margin-bottom: 8px;">
+                        <i class="fa-solid fa-image" style="color: #4f46e5;"></i> Logotipo de la Tienda:
+                    </label>
+                    
+                    <div id="preview-logo-container" style="position: relative; display: inline-block; margin-bottom: 12px; border: 1px dashed #cbd5e1; padding: 6px; border-radius: 8px; background: #f8fafc;">
+                        <img id="logo-admin" src="" alt="Logo Actual" style="max-height: 90px; max-width: 150px; display: none; border-radius: 6px; object-fit: contain;" />
+                        <button type="button" id="btn-quitar-logo" style="position: absolute; top: -10px; right: -10px; background: #ef4444; color: white; border: none; border-radius: 50%; width: 26px; height: 26px; font-size: 14px; font-weight: bold; cursor: pointer; display: none; align-items: center; justify-content: center; box-shadow: 0 2px 5px rgba(0,0,0,0.2);">&times;</button>
+                    </div>
+
+                    <input type="file" id="inputLogoFile" accept="image/*">
+                    <span style="font-size: 0.8rem; color: #94a3b8; display: block; margin-top: 4px;">Selecciona una nueva imagen (PNG, JPG) para reemplazar o subir el logotipo.</span>
+                </div>
+
+                <button type="submit" class="btn-primary full-width-button">
+                    Guardar Perfil Completo
+                </button>
+            </form>
+        </div>
+    </main>
+
+    <script type="module" src="JS/admin-config.js"></script>
+    <script type="module" src="JS/perfil.js"></script>
+</body>
+</html>

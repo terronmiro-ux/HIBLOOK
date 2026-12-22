@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sugerencias - Hiblook</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="CSS/STYTLE.CSS">
+    <link rel="stylesheet" href="CSS/customer-theme.css">
+    <link rel="manifest" href="manifest.json">
+    <script src="JS/theme.js" defer></script>
+</head>
+<body>
+    <header class="main-header">
+    <div class="nav-container">
+        <div class="nav-left">
+             <div class="logo">
+          <a href="INDEX.html">
+        <img id="logo-admin" class="logo-bonsai" src="IMG/logo-placeholder.svg" alt="Hiblook Logo">
+    </a>
+</div>
+
+            <nav class="nav-principal">
+    <input type="checkbox" id="menu-toggle" class="menu-toggle">
+    <label for="menu-toggle" class="menu-icon">&#9776;</label>
+
+    <ul class="menu-navegacion">
+        <li><a href="INDEX.html">Inicio</a></li>
+        
+        
+
+
+    </ul>
+</nav>
+        </div>
+
+        <div class="nav-actions">
+
+            <button class="search-btn" title="Buscar"><i class="fa-solid fa-magnifying-glass"></i></button>
+            <button class="cart-btn" id="open-cart" title="Carrito">
+                <i class="fa-solid fa-bag-shopping"></i> Carrito
+                <span class="cart-badge" id="cart-count">0</span>
+            </button>
+        </div>
+    </div>
+</header>
+
+    <main>
+        <section class="container suggestion-page">
+            <div class="suggestion-page-icon" aria-hidden="true">
+                <i class="fa-solid fa-lightbulb"></i>
+            </div>
+            <p class="suggestion-page-eyebrow" data-public-profile="sugerencias_etiqueta">Escuchamos a la comunidad</p>
+            <h1 data-public-profile="sugerencias_titulo">¿Buscas algo especial?</h1>
+            <p class="suggestion-page-description" data-public-profile="sugerencias_descripcion">
+                En Hiblook queremos ayudarte a encontrar tus figuras, peluches o mercancía de anime favorita. 
+                Haz clic en el botón de abajo para enviarnos tu solicitud.
+            </p>
+            <button id="btn-abrir-modal-sug" class="customer-primary-button suggestion-open-button" type="button">
+                <i class="fa-regular fa-paper-plane" aria-hidden="true"></i> <span data-public-profile="sugerencias_boton">Enviar sugerencia</span>
+            </button>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-content">
+            <div class="footer-brand">
+    <h2 data-public-profile="nombre_tienda_publico">Hiblook</h2>
+    <p data-public-profile="footer_descripcion">Tu tienda favorita de mercancía anime. Peluches, accesorios y coleccionables curados con amor para verdaderos fans.</p>
+    <div class="footer-socials">
+        <a href="https://www.instagram.com" target="_blank" title="Instagram"><i class="fa-brands fa-instagram"></i></a>
+        <a href="https://www.tiktok.com" target="_blank" title="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+        <a href="https://www.facebook.com" target="_blank" title="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+    </div>
+</div>
+            
+            <div class="footer-links">
+                <h3 data-public-profile="footer_tienda_titulo">Tienda</h3>
+                <ul>
+                    <li><a data-public-profile="footer_catalogo" href="INDEX.HTML">Catálogo Completo</a></li>
+                    <li><a data-public-profile="footer_servicios" href="informacion.html?tipo=servicios">Servicios</a></li>
+                    <li><a data-public-profile="footer_contacto" href="informacion.html?tipo=contacto">Contacto</a></li>
+                    <li><a data-public-profile="footer_sugerencias" href="sugerencias.html">Sugerencias</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-links">
+                <h3 data-public-profile="footer_ayuda_titulo">Ayuda</h3>
+                <ul>
+                    <li><a data-public-profile="footer_preguntas" href="informacion.html?tipo=preguntas">Preguntas Frecuentes</a></li>
+                    <li><a data-public-profile="footer_envios" href="informacion.html?tipo=envios">Envíos y Devoluciones</a></li>
+                    <li><a href="login.html">HIBLOOK</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; <span data-current-year>2026</span> <span data-public-profile="nombre_tienda_publico">Hiblook</span>. <span data-public-profile="footer_copyright">Todos los derechos reservados.</span></p>
+            <p class="made-by" data-public-profile="footer_hecho_por">Hecho con amor para la comunidad Geek</p>
+        </div>
+    </footer>
+
+    <div class="cart-overlay" id="cart-overlay">
+        <div class="cart-modal">
+            <div class="cart-header">
+                <h2>Tu Carrito <span class="item-count" id="cart-item-count">(0 artículos)</span></h2>
+                <button class="close-cart" id="close-cart">&times;</button>
+            </div>
+            
+            <div class="cart-body">
+                <div class="cart-items-container" id="cart-items-list"></div>
+
+                <div class="order-summary">
+                    <h3>Resumen del pedido</h3>
+                    <div class="summary-row">
+                        <span>Subtotal</span>
+                        <span id="cart-subtotal">$0.00</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>Envío</span>
+                        <span>A coordinar</span>
+                    </div>
+                    <hr>
+                    <div class="summary-row total-row">
+                        <span>Total estimado</span>
+                        <span id="cart-total">$0.00</span>
+                    </div>
+                    
+                    <a href="#" id="whatsapp-send-btn" target="_blank" class="whatsapp-order-btn">
+                        <i class="fa-brands fa-whatsapp"></i> Enviar pedido por WhatsApp
+                    </a>
+                    <p id="cart-empty-note" style="display:none; color:#ef4444; font-size:0.95rem; text-align:center; margin-top:12px;">Tu carrito está vacío.</p>
+                    <p class="disclaimer">Al enviar el pedido, te contactaremos para coordinar el pago y envío. No se realizará ningún cargo ahora.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal-sugerencias-overlay" class="hiblook-modal-overlay">
+        <div class="hiblook-modal-content">
+            <button type="button" id="cerrar-modal-sug" class="hiblook-close-modal">&times;</button>
+            
+            <h3 class="hiblook-modal-title">
+                <i class="fa-solid fa-lightbulb" aria-hidden="true"></i> <span data-public-profile="sugerencias_form_titulo">¿Buscas algo y no lo encuentras?</span>
+            </h3>
+            <p class="hiblook-modal-description">
+                <span data-public-profile="sugerencias_form_descripcion">Escríbenos qué mercancía o anime en específico andas buscando y evaluaremos traerlo a la tienda.</span>
+            </p>
+
+            <form id="formSugerenciaCliente" class="hiblook-modal-form">
+                <div class="hiblook-modal-group">
+                    <label for="sugNombre" class="hiblook-modal-label" data-public-profile="sugerencias_nombre_label">Tu nombre (Opcional)</label>
+                    <input type="text" id="sugNombre" placeholder="Ej. Carlos Pérez" class="hiblook-modal-input">
+                </div>
+                
+                <div class="hiblook-modal-group">
+                    <label for="sugMensaje" class="hiblook-modal-label" data-public-profile="sugerencias_mensaje_label">Sugerencia o producto buscado *</label>
+                    <textarea id="sugMensaje" placeholder="Ej: Andaba buscando una figura de Megumin de KonoSuba, ¿la traerán pronto?" rows="5" required class="hiblook-modal-textarea"></textarea>
+                </div>
+
+                <button type="submit" class="hiblook-modal-submit">
+                    <span data-public-profile="sugerencias_enviar">Enviar sugerencia a la tienda</span>
+                </button>
+            </form>
+        </div>
+    </div>
+    
+    <script type="module" src="JS/contenido-publico.js"></script>
+    <script type="module" src="JS/sugerencias.js"></script>
+    <script type="module" src="JS/index.js"></script>
+</body>
+</html>

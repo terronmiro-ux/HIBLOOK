@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hiblook Admin - Estadísticas y Flujo de Ganancias</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="CSS/STYTLE.CSS">
+    <link rel="stylesheet" href="CSS/admin-sidebar.css">
+    <style>
+        /* Estilos específicos para el panel de estadísticas */
+        .stats-grid-top {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+
+        .stat-card-kpi {
+            background: #ffffff;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.04);
+            border: 1px solid #e2e8f0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-card-kpi::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            height: 100%;
+            width: 5px;
+            background: #3b82f6;
+        }
+
+        .stat-card-kpi.green::before { background: #10b981; }
+        .stat-card-kpi.purple::before { background: #8b5cf6; }
+        .stat-card-kpi.orange::before { background: #f59e0b; }
+
+        .stat-kpi-title {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: #64748b;
+            font-weight: 700;
+        }
+
+        .stat-kpi-value {
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: #0f172a;
+            margin-top: 6px;
+        }
+
+        .stats-charts-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 20px;
+        }
+
+        @media (max-width: 1024px) {
+            .stats-charts-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .chart-box-card {
+            background: #ffffff;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.04);
+            border: 1px solid #e2e8f0;
+        }
+
+        .chart-box-title {
+            font-size: 1rem;
+            font-weight: 700;
+            color: #1e293b;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+    </style>
+    <link rel="stylesheet" href="CSS/admin-theme.css">
+    <script src="JS/theme.js" defer></script>
+</head>
+<body class="admin-body">
+
+    <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="admin-brand">
+                <span>Hiblook Admin</span>
+            </div>
+            <button class="close-sidebar-btn" id="toggle-sidebar-close">&times;</button>
+        </div>
+        <nav class="sidebar-nav">
+            <ul>
+                <li><a href="inicio.html"><i class="fa-solid fa-house"></i> Inicio</a></li>
+                <li><a href="administracion.html"><i class="fa-solid fa-boxes-stacked"></i> Productos</a></li>
+                <li><a href="categoria.html"><i class="fa-solid fa-layer-group"></i> Categorías</a></li>
+                <li><a href="ventas.html"><i class="fa-solid fa-cart-shopping"></i> Ventas</a></li>
+                <li><a href="banner.html"><i class="fa-solid fa-image"></i> Banners</a></li>
+                <li><a href="promociones.html"><i class="fa-solid fa-tags"></i> Promociones y Servicios</a></li>
+                <li class="active"><a href="estadisticas.html"><i class="fa-solid fa-chart-line"></i> Estadísticas</a></li>
+                <li><a href="sugerencias_admin.html"><i class="fa-solid fa-lightbulb"></i> Sugerencias</a></li>
+                <li><a href="perfil.html"><i class="fa-solid fa-user-gear"></i> Perfil y Ajustes</a></li>
+                <li><a href="INDEX.HTML"><i class="fa-solid fa-store"></i> Ver Tienda</a></li>
+                <li><a href="login.html" class="logout"><i class="fa-solid fa-right-from-bracket"></i> Cerrar Sesión</a></li>
+            </ul>
+        </nav>
+    </aside>
+
+    <header class="admin-header">
+        <div class="header-left" style="display: flex; align-items: center; gap: 15px;">
+            <button class="hamburger-btn" id="toggle-sidebar-open" style="background: transparent; border: none; font-size: 22px; cursor: pointer; color: inherit;">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+            <div class="admin-brand">
+                <div class="admin-logo-box">
+                    <i class="fa-solid fa-cube"></i>
+                </div>
+                <span>Hiblook Admin</span>
+            </div>
+        </div>
+        <div class="admin-nav-actions">
+            <a href="inicio.html" class="nav-action-btn active"><i class="fa-solid fa-house"></i> Inicio</a>
+            <a href="INDEX.html" class="nav-action-btn"><i class="fa-solid fa-store"></i> Ver tienda</a>
+            <a href="login.html" class="nav-action-btn logout"><i class="fa-solid fa-right-from-bracket"></i> Cerrar sesión</a>
+        </div>
+    </header>
+
+    <main class="admin-container">
+        <div class="admin-title-section">
+            <div>
+                <h1>Panel de Estadísticas y Flujo de Ganancias</h1>
+                <p class="subtitle">Análisis financiero de ingresos, rendimiento de caja y métricas globales</p>
+            </div>
+        </div>
+
+        <div class="stats-grid-top">
+            <div class="stat-card-kpi green">
+                <div class="stat-kpi-title">Ingresos Totales (Acumulado)</div>
+                <div class="stat-kpi-value" id="kpiIngresosTotales">$0.00</div>
+            </div>
+            <div class="stat-card-kpi blue">
+                <div class="stat-kpi-title">Ganancias Totales</div>
+                <div class="stat-kpi-value" id="kpiGananciasTotales">$0.00</div>
+            </div>
+            <div class="stat-card-kpi">
+                <div class="stat-kpi-title">Promedio por Venta</div>
+                <div class="stat-kpi-value" id="kpiPromedioVenta">$0.00</div>
+            </div>
+            <div class="stat-card-kpi purple">
+                <div class="stat-kpi-title">Total de Pedidos Exitosos</div>
+                <div class="stat-kpi-value" id="kpiTotalPedidos">0</div>
+            </div>
+            <div class="stat-card-kpi orange">
+                <div class="stat-kpi-title">Pedidos Cancelados / Devueltos</div>
+                <div class="stat-kpi-value" id="kpiTotalDevueltos">0</div>
+            </div>
+        </div>
+
+        <div class="stats-charts-grid">
+            <div class="chart-box-card">
+                <div class="chart-box-title">
+                    <i class="fa-solid fa-chart-area" style="color: #3b82f6;"></i> Flujo de Ganancias Diarias (Últimos días)
+                </div>
+                <div style="position: relative; height: 320px; width: 100%;">
+                    <canvas id="graficoIngresosDiarios"></canvas>
+                </div>
+            </div>
+
+            <div class="chart-box-card">
+                <div class="chart-box-title">
+                    <i class="fa-solid fa-chart-pie" style="color: #8b5cf6;"></i> Estado de Pedidos
+                </div>
+                <div style="position: relative; height: 320px; width: 100%;">
+                    <canvas id="graficoEstadosPedidos"></canvas>
+                </div>
+            </div>
+        </div>
+    </main>
+<script type="module" src="JS/admin-config.js"></script>
+    <script type="module" src="JS/estadisticas.js"></script>
+</body>
+</html>

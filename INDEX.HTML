@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hiblook - Anime Excellence</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="CSS/STYTLE.CSS">
+    <link rel="stylesheet" href="CSS/customer-theme.css">
+    <link rel="manifest" href="manifest.json">
+    <script src="JS/theme.js" defer></script>
+</head>
+<body>
+    <header class="main-header">
+    <div class="nav-container">
+        <div class="nav-left">
+            <input type="checkbox" id="menu-toggle" class="menu-toggle">
+            <label for="menu-toggle" class="menu-icon"><i class="fa-solid fa-bars"></i></label>
+
+            <div class="logo">
+                <a href="INDEX.html" class="logo-link">
+                    <img id="logo-admin" class="logo-bonsai" src="IMG/logo-placeholder.svg" alt="Hiblook logo">
+                </a>
+            </div>
+
+            <nav class="nav-principal">
+                <ul class="menu-navegacion">
+                    <li><a href="INDEX.html">Inicio</a></li>
+                    <li class="dropdown-categorias">
+                        <a href="javascript:void(0)" class="dropdown-btn">
+                            Categorías <i class="fa-solid fa-chevron-down icon-arrow"></i>
+                        </a>
+                        <div class="dropdown-menu" id="contenedor-categorias">
+                            <button type="button" class="cat-btn active" data-id="todas">Todas</button>
+                        </div>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+
+        <div class="nav-actions">
+            <button class="search-btn" title="Buscar"><i class="fa-solid fa-magnifying-glass"></i></button>
+            <button class="cart-btn" id="open-cart" title="Carrito">
+                <i class="fa-solid fa-bag-shopping"></i> 
+                <span class="cart-text">Carrito</span>
+                <span class="cart-badge" id="cart-count">0</span>
+            </button>
+        </div>
+    </div>
+</header>
+    <div id="category-modal-overlay" class="category-modal-overlay" aria-hidden="true">
+        <section class="category-modal-panel" role="dialog" aria-modal="true" aria-labelledby="category-modal-title" tabindex="-1">
+            <div class="category-modal-heading">
+                <div>
+                    <p>Explora la tienda</p>
+                    <h2 id="category-modal-title">Elige una categoría</h2>
+                </div>
+                <button type="button" id="close-category-modal" class="category-modal-close" aria-label="Cerrar categorías">
+                    <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+                </button>
+            </div>
+            <div id="category-modal-slot"></div>
+        </section>
+    </div>
+   <main>
+        <div class="hero-section">
+            <div class="hero-copy-container">
+                <p class="eyebrow">Colección premium</p>
+                <h1 class="hero-title">Anime luxury con estilo Royal Bronze.</h1>
+                <p class="hero-text">Diseños exclusivos, ambiente sofisticado y experiencia de compra fluida para tu colección de figuras, accesorios y regalos únicos.</p>
+
+                <div class="hero-actions">
+                    <a href="#seccion-productos" class="hero-btn primary">Explorar ofertas</a>
+                    <a href="#footer" class="hero-btn secondary">Conócenos</a>
+                </div>
+            </div>
+
+            <section class="banner-container">
+                <div class="carousel-slider" id="carousel-slider"></div>
+                
+                <div class="banner-overlay"></div>
+                <button class="carousel-btn prev-btn" id="prev-banner" aria-label="Anterior">
+                    <i class="fa-solid fa-chevron-left"></i>
+                </button>
+                <button class="carousel-btn next-btn" id="next-banner" aria-label="Siguiente">
+                    <i class="fa-solid fa-chevron-right"></i>
+                </button>
+
+                <div class="carousel-dots" id="carousel-dots"></div>
+            </section>
+        </div>
+
+        <div class="container" id="seccion-productos">
+            <section class="contenido">
+                <div class="articulos-grid" id="productos">
+                    <p style="text-align: center; grid-column: 1/-1;">Cargando catálogo...</p>
+                </div>
+            </section>
+        </div>
+
+        <section class="public-publications-section" id="public-publications-section" hidden>
+            <div class="public-publications-heading">
+                <p>Descubre más</p>
+                <h2>Promociones y servicios</h2>
+            </div>
+            <div class="public-publications-grid" id="public-promotions-grid"></div>
+        </section>
+    </main>
+
+    <footer id="footer" class="site-footer">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <h2 data-public-profile="nombre_tienda_publico">Hiblook</h2>
+                <p data-public-profile="footer_descripcion">Tu tienda favorita de mercancía anime. Peluches, accesorios y coleccionables curados con amor para verdaderos fans.</p>
+                <div class="footer-socials" id="footer-socials"></div>
+            </div>
+            
+            <div class="footer-links">
+                <h3 data-public-profile="footer_tienda_titulo">Tienda</h3>
+                <ul>
+                    <li><a data-public-profile="footer_catalogo" href="INDEX.HTML#seccion-productos">Catálogo Completo</a></li>
+                    <li><a data-public-profile="footer_servicios" href="informacion.html?tipo=servicios">Servicios</a></li>
+                    <li><a data-public-profile="footer_contacto" href="informacion.html?tipo=contacto">Contacto</a></li>
+                    <li><a data-public-profile="footer_sugerencias" href="sugerencias.html">Sugerencias</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-links">
+                <h3 data-public-profile="footer_ayuda_titulo">Ayuda</h3>
+                <ul>
+                    <li><a data-public-profile="footer_preguntas" href="informacion.html?tipo=preguntas">Preguntas Frecuentes</a></li>
+                    <li><a data-public-profile="footer_envios" href="informacion.html?tipo=envios">Envíos y Devoluciones</a></li>
+                    <li><a href="login.html">HIBLOOK</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; <span data-current-year>2026</span> <span data-public-profile="nombre_tienda_publico">Hiblook</span>. <span data-public-profile="footer_copyright">Todos los derechos reservados.</span></p>
+            <p class="made-by" data-public-profile="footer_hecho_por">Hecho con amor para la comunidad Geek</p>
+        </div>
+    </footer>
+
+    <div class="cart-overlay" id="cart-overlay">
+        <div class="cart-modal">
+            <div class="cart-header">
+                <h2>Tu Carrito <span class="item-count" id="cart-item-count">(0 artículos)</span></h2>
+                <button class="close-cart" id="close-cart">&times;</button>
+            </div>
+            
+            <div class="cart-body">
+                <div class="cart-items-container" id="cart-items-list"></div>
+
+                <div class="order-summary">
+                    <h3>Resumen del pedido</h3>
+                    <div class="summary-row">
+                        <span>Subtotal</span>
+                        <span id="cart-subtotal">$0.00</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>Envío</span>
+                        <span>A coordinar</span>
+                    </div>
+                    <hr>
+                    <div class="summary-row total-row">
+                        <span>Total estimado</span>
+                        <span id="cart-total">$0.00</span>
+                    </div>
+                    
+                    <a href="#" id="whatsapp-send-btn" target="_blank" class="whatsapp-order-btn">
+                        <i class="fa-brands fa-whatsapp"></i> Enviar pedido por WhatsApp
+                    </a>
+                    <p id="cart-empty-note" style="display:none; color:#ef4444; font-size:0.95rem; text-align:center; margin-top:12px;">Tu carrito está vacío.</p>
+                    <p class="disclaimer">Al enviar el pedido, te contactaremos para coordinar el pago y envío. No se realizará ningún cargo ahora.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="botones-flotantes-container">
+        <a href="#" id="btn-flotante-whatsapp" class="floating-button ws">
+            <i class="fa-brands fa-whatsapp"></i> WhatsApp
+        </a>
+        <button id="btn-flotante-sugerencias" class="floating-button sug">
+            <i class="fa-solid fa-lightbulb"></i> Sugerencias
+        </button>
+    </div>
+
+    <div id="modal-sugerencias-overlay" class="suggestion-modal-overlay">
+        <div class="suggestion-modal">
+            <span id="cerrar-modal-sug" class="suggestion-modal-close">&times;</span>
+            <h3>💡 ¿Buscas algo y no lo encuentras?</h3>
+            <p>Escríbenos qué mercancía o anime en específico andas buscando y evaluaremos traerlo a la tienda.</p>
+            <form id="formSugerenciaCliente" class="suggestion-form">
+                <div>
+                    <label for="sugNombre">Tu nombre (Opcional)</label>
+                    <input type="text" id="sugNombre" placeholder="Ej. Carlos Pérez">
+                </div>
+                <div>
+                    <label for="sugMensaje">Sugerencia o producto buscado *</label>
+                    <textarea id="sugMensaje" rows="4" placeholder="Ej: Andaba buscando una figura de Megumin de KonoSuba, ¿la traerán pronto?" required></textarea>
+                </div>
+                <button type="submit">Enviar sugerencia a la tienda</button>
+            </form>
+        </div>
+    </div>
+
+    <script type="module" src="JS/contenido-publico.js"></script>
+    <script type="module" src="JS/sugerencias.js"></script>
+    <script type="module" src="JS/index.js"></script>
+</body>
+</html>

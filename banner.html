@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hiblook Admin - Gestión de Banners</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="CSS/STYTLE.CSS">
+    <link rel="stylesheet" href="CSS/admin-sidebar.css">
+    <link rel="stylesheet" href="CSS/admin-theme.css">
+    <script src="JS/theme.js" defer></script>
+</head>
+<body class="admin-body">
+
+     <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="admin-brand">
+                <span>Hiblook Admin</span>
+            </div>
+            <button class="close-sidebar-btn" id="toggle-sidebar-close">&times;</button>
+        </div>
+        <nav class="sidebar-nav">
+            <ul>
+                <li><a href="inicio.html"><i class="fa-solid fa-house"></i> Inicio</a></li>
+                <li><a href="administracion.html"><i class="fa-solid fa-boxes-stacked"></i> Productos</a></li>
+                <li><a href="categoria.html"><i class="fa-solid fa-layer-group"></i> Categorías</a></li>
+                <li><a href="ventas.html"><i class="fa-solid fa-cart-shopping"></i> Ventas</a></li>
+                <li class="active"><a href="banner.html"><i class="fa-solid fa-image"></i> Banners</a></li>
+                <li><a href="promociones.html"><i class="fa-solid fa-tags"></i> Promociones y Servicios</a></li>
+                <li><a href="estadisticas.html"><i class="fa-solid fa-chart-line"></i> Estadísticas</a></li>
+                <li><a href="sugerencias_admin.html"><i class="fa-solid fa-lightbulb"></i> Sugerencias</a></li>
+                <li><a href="perfil.html"><i class="fa-solid fa-user-gear"></i> Perfil y Ajustes</a></li>
+                <li><a href="INDEX.HTML"><i class="fa-solid fa-store"></i> Ver Tienda</a></li>
+                <li><a href="login.html" class="logout"><i class="fa-solid fa-right-from-bracket"></i> Cerrar Sesión</a></li>
+            </ul>
+        </nav>
+    </aside>
+
+    <div class="sidebar-overlay" id="sidebar-overlay"></div>
+    <header class="admin-header">
+        <div class="header-left" style="display: flex; align-items: center; gap: 15px;">
+            <button class="hamburger-btn" id="toggle-sidebar-open" style="background: transparent; border: none; font-size: 22px; cursor: pointer; color: inherit;">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+            <div class="admin-brand">
+                <div class="admin-logo-box">
+                    <i class="fa-solid fa-cube"></i>
+                </div>
+                <span>Hiblook Admin</span>
+            </div>
+        </div>
+        <div class="admin-nav-actions">
+            <a href="inicio.html" class="nav-action-btn active"><i class="fa-solid fa-house"></i> Inicio</a>
+            <a href="INDEX.html" class="nav-action-btn"><i class="fa-solid fa-store"></i> Ver tienda</a>
+            <a href="login.html" class="nav-action-btn logout"><i class="fa-solid fa-right-from-bracket"></i> Cerrar sesión</a>
+        </div>
+    </header>
+
+    <main class="admin-container">
+        <div class="admin-title-section">
+            <div>
+                <h1>Gestión de Anuncios (Banners)</h1>
+                <p class="subtitle">Sube y administra las imágenes del carrusel publicitario de la tienda</p>
+            </div>
+            <button id="open-create-banner-modal" class="btn-primary">
+                <i class="fa-solid fa-plus"></i> Nuevo Banner
+            </button>
+        </div>
+
+        <div class="table-container" style="margin-top: 20px;">
+            <table class="admin-table">
+                <thead>
+                    <tr>
+                        <th>VISTA PREVIA</th>
+                        <th>FECHA CREACIÓN</th>
+                        <th class="text-center">ACCIONES</th>
+                    </tr>
+                </thead>
+                <tbody id="banners-table-body">
+                </tbody>
+            </table>
+        </div>
+        <div class="card-config-banner" style="background: #fff; padding: 20px; border-radius: 12px; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);">
+    <div>
+        <h3 style="margin: 0 0 5px 0; font-size: 16px; color: #0f172a;">Mostrar Carrusel de Banners en la Tienda</h3>
+        <p style="margin: 0; font-size: 13px; color: #64748b;">Si lo desactivas, la sección de banners se ocultará automáticamente en el index.</p>
+    </div>
+    <label class="switch" style="position: relative; display: inline-block; width: 50px; height: 24px;">
+        <input type="checkbox" id="toggle-mostrar-banners" style="opacity: 0; width: 0; height: 0;">
+        <span class="slider round" style="position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: #cbd5e1; transition: .4s; border-radius: 34px;"></span>
+    </label>
+</div>
+    </main>
+
+    <div id="banner-modal" class="modal-overlay" style="display: none;">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h2 id="modal-title">Nuevo Anuncio para Carrusel</h2>
+                <button id="close-banner-modal-btn" class="close-btn">&times;</button>
+            </div>
+            <form id="form-subir-banner" class="modal-form">
+                <input type="hidden" id="banner-id">
+
+                <div class="form-group">
+                    <label for="archivo-banner" id="lbl-archivo">Imagen del Banner (Puedes seleccionar más de una al crear)</label>
+                    <input type="file" id="archivo-banner" accept="image/*" multiple required>
+                </div>
+
+                <div class="modal-actions">
+                    <button type="button" id="cancel-banner-modal-btn" class="btn-secondary">Cancelar</button>
+                    <button type="submit" id="btn-save-banner" class="btn-primary">Guardar Banner</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    <script type="module" src="JS/admin-config.js"></script>
+    <script type="module" src="JS/banner.js"></script>
+</body>
+</html>
